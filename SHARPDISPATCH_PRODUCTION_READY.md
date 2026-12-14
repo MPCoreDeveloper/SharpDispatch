@@ -340,7 +340,7 @@ var result = await dispatcher.DispatchAsync(new CreateOrderCommand());
 
 ### Publication Status
 - ✅ Ready for NuGet.org
-- ✅ API key required (your responsibility)
+- ✅ Trusted Publishing (OIDC) via NuGet/login@v1 — no long-lived API key
 - ✅ Publishing script prepared
 - ✅ Verification guide included
 
@@ -348,15 +348,19 @@ var result = await dispatcher.DispatchAsync(new CreateOrderCommand());
 
 ## 🚀 Next Immediate Steps
 
-1. **Obtain API Key**
-   - Visit: https://www.nuget.org/account/ApiKeys
-   - Create new API key
-   - Copy to secure location
+1. **Trusted Publishing**
+   - The nuget.org policy (`SharpDispatchPolicy`) is bound to this repository and
+     `.github/workflows/publish-nuget.yml`.
+   - The workflow requests a short-lived API key via `NuGet/login@v1`
+     (`id-token: write`); no `NUGET_API_KEY` secret is needed.
 
 2. **Publish Package**
+   - Push a `v*` tag (or run the **Publish NuGet Package** workflow manually):
    ```powershell
-   .\Publish-Packages.ps1 -ApiKey YOUR_API_KEY
+   git tag -a v2.0.0 -m "SharpDispatch 2.0.0"
+   git push origin v2.0.0
    ```
+   - Local alternative: `.\Publish-Packages.ps1 -ApiKey YOUR_API_KEY`.
 
 3. **Verify on NuGet.org**
    - Visit: https://www.nuget.org/packages/SharpDispatch/

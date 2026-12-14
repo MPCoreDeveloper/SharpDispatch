@@ -1,5 +1,11 @@
 # 📦 SharpDispatch Package Publishing Guide
 
+> **CI publishing (recommended, 2.0.0+):** GitHub Actions publishes through NuGet
+> **Trusted Publishing (OIDC)**. `.github/workflows/publish-nuget.yml` requests a
+> short-lived API key with `NuGet/login@v1` (`id-token: write`) and pushes on a
+> `v*` tag or manual dispatch. No `NUGET_API_KEY` secret is required. The manual
+> API-key steps below are for local publishing only.
+
 ## ✅ Packages Generated Successfully
 
 Both packages have been created and are ready for publication:
