@@ -1,11 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
-  <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <LangVersion>14.0</LangVersion>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
+  <!-- TargetFramework, LangVersion (15.0), Runtime Async and nullable settings come from Directory.Build.props. -->
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\SharpDispatch\SharpDispatch.csproj" />

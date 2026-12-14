@@ -4,20 +4,21 @@
 
 # SharpDispatch
 
-> **Blazingly fast CQRS command dispatching for .NET 10**  
-> Zero allocations in hot paths • Native AOT ready • Zero external dependencies
+> **Blazingly fast CQRS command dispatching for .NET 11**  
+> Zero allocations in hot paths • Native AOT ready • Zero package dependencies • C# 15
 
-`SharpDispatch` is a lightweight, high-performance CQRS command dispatching library for .NET 10.
+`SharpDispatch` is a lightweight, high-performance CQRS command dispatching library for .NET 11, compiled with C# 15 and Runtime Async.
 
 ## 🚀 Key Features
 
 - **⚡ Sub-microsecond dispatch** — ~10–15ns latency, zero allocations for hot paths
 - **🎯 Native AOT ready** — Full ahead-of-time compilation support
-- **📦 Zero dependencies** — Only `Microsoft.Extensions.DependencyInjection.Abstractions`
+- **📦 Zero package dependencies** — `Microsoft.Extensions.DependencyInjection.Abstractions` ships in the .NET 11 shared framework
 - **🔒 Type-safe** — Compile-time handler registration and exhaustive dispatch
 - **🧪 Test-friendly** — In-memory dispatcher for fast unit tests
 - **♻️ Struct commands** — Value-type commands dispatch without boxing
 - **🧩 Decorators** — Wrap the dispatcher with `TryDecorate` for logging/metrics
+- **🧬 C# 15 / .NET 11** — Compiled with C# 15 and Runtime Async (`runtime-async=on`)
 
 ## ✨ What's Included
 
@@ -142,7 +143,8 @@ public async Task ShouldCreateOrder()
 - **Documentation** — [docs/](https://github.com/MPCoreDeveloper/SharpDispatch/blob/main/docs/README.md):
   getting started, dispatcher guide, advanced patterns, Native AOT, API reference.
 - **Examples** — runnable projects in the repository:
-  `examples/ConsoleQuickStart`, `examples/MinimalApi`, `examples/HighPerformance`.
+  `examples/ConsoleQuickStart`, `examples/MinimalApi`, `examples/HighPerformance`,
+  `examples/CSharp15Features`.
 - **Release notes** — [CHANGELOG.md](https://github.com/MPCoreDeveloper/SharpDispatch/blob/main/CHANGELOG.md).
 - Visit the [GitHub repository](https://github.com/MPCoreDeveloper/SharpDispatch).
 

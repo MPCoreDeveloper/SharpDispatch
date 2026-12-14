@@ -6,23 +6,24 @@
 
 [![NuGet Version](https://img.shields.io/nuget/v/SharpDispatch.svg?style=flat&logo=nuget)](https://www.nuget.org/packages/SharpDispatch/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![.NET 10](https://img.shields.io/badge/.NET-10-512BD4.svg?logo=.net)](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
+[![.NET 11](https://img.shields.io/badge/.NET-11-512BD4.svg?logo=.net)](https://dotnet.microsoft.com/en-us/download/dotnet/11.0)
 [![Native AOT](https://img.shields.io/badge/Native%20AOT-Ready-green.svg)](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot)
 
-> **Blazingly fast CQRS command dispatching for .NET 10**  
-> Zero allocations in hot paths • Native AOT ready • Zero external dependencies
+> **Blazingly fast CQRS command dispatching for .NET 11**  
+> Zero allocations in hot paths • Native AOT ready • Zero package dependencies • C# 15
 
 ## ⚡ Why SharpDispatch?
 
-`SharpDispatch` is a lightweight, high-performance CQRS command dispatching library built on modern .NET 10 principles:
+`SharpDispatch` is a lightweight, high-performance CQRS command dispatching library built on modern .NET 11 and C# 15:
 
 - **🚀 Sub-microsecond dispatch latency** — Singleton handlers dispatch in ~10–15ns with zero allocations
 - **🎯 Native AOT ready** — Full support for ahead-of-time compilation via `CommandDispatcherBuilder`
-- **📦 Zero dependencies** — Relies only on `Microsoft.Extensions.DependencyInjection.Abstractions`
+- **📦 Zero package dependencies** — `Microsoft.Extensions.DependencyInjection.Abstractions` ships in the .NET 11 shared framework
 - **♻️ Zero-copy friendly** — Share `Memory<T>` payloads through commands without copying; struct commands avoid boxing on the hot path
 - **🔒 Type-safe** — Compile-time checked handler registration with exhaustive dispatch
 - **🧪 Test-friendly** — In-memory dispatcher for fast, isolated unit tests
 - **🌍 Standalone** — No coupling to event sourcing, databases, or messaging — works everywhere
+- **🧬 C# 15 native** — `union` types, `closed` hierarchies, collection-expression arguments and extension indexers used where they pay off
 
 ## 📖 Core Abstractions
 
@@ -375,6 +376,7 @@ Runnable examples:
 - `examples/ConsoleQuickStart` — `dotnet run --project examples/ConsoleQuickStart`
 - `examples/MinimalApi` — `dotnet run --project examples/MinimalApi`
 - `examples/HighPerformance` — `dotnet run --project examples/HighPerformance -c Release`
+- `examples/CSharp15Features` — `dotnet run --project examples/CSharp15Features -c Release`
 
 Release history: [CHANGELOG.md](CHANGELOG.md)
 
@@ -418,11 +420,27 @@ public class OrdersController(ICommandDispatcher dispatcher) : ControllerBase
 
 ---
 
+## 🧬 Built with C# 15
+
+SharpDispatch targets **.NET 11** and is compiled with **C# 15** and Runtime Async
+(`runtime-async=on`). New language features are used where they improve clarity or
+performance:
+
+| C# 15 feature | Where it is used |
+|---|---|
+| `union` types | closed command sets with exhaustive `switch` expressions |
+| `closed` hierarchies | exhaustive domain states without a `default` arm |
+| collection-expression arguments (`[with(capacity: ...)]`) | pre-sizing `List<T>` buffers in `CommandDispatcherBuilder` |
+| extension indexers | adding index, range and list-pattern support from outside a type |
+| labeled `break` / `continue` | leaving nested dispatch loops in one step |
+
+Run `dotnet run --project examples/CSharp15Features -c Release` to see all five together.
+
 ## ⚙️ Configuration
 
 ### Target Frameworks
 
-- **.NET 10** (requires C# 14)
+- **.NET 11** (requires C# 15; the package targets `net11.0` only)
 
 ### Nullable Reference Types
 
@@ -454,7 +472,7 @@ Contributions are welcome! Please:
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
-All code must follow the project's C# 14 standards and performance guidelines.
+All code must follow the project's C# 15 standards and performance guidelines.
 
 ---
 

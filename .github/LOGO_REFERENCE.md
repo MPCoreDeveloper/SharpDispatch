@@ -50,7 +50,7 @@ Your `SharpDispatch.jpg` logo has been fully integrated into both GitHub and NuG
 <PackageProjectUrl>https://github.com/MPCoreDeveloper/SharpDispatch</PackageProjectUrl>
 <RepositoryUrl>https://github.com/MPCoreDeveloper/SharpDispatch</RepositoryUrl>
 <RepositoryType>git</RepositoryType>
-<PackageReleaseNotes>Initial release of SharpDispatch - high-performance CQRS command dispatching for .NET 10.</PackageReleaseNotes>
+<PackageReleaseNotes>Initial release of SharpDispatch - high-performance CQRS command dispatching for .NET 11.</PackageReleaseNotes>
 ```
 
 **Added to ItemGroup:**

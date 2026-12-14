@@ -1,7 +1,8 @@
 # SharpDispatch Documentation
 
 Welcome to the SharpDispatch documentation. SharpDispatch is a lightweight,
-high-performance CQRS **command dispatching** library for .NET 10.
+high-performance CQRS **command dispatching** library for .NET 11, compiled with
+C# 15 and Runtime Async.
 
 > **Dispatch commands. Nothing else.** No event sourcing, no sagas, no message
 > bus — just blazing-fast, type-safe command dispatch with three pluggable
@@ -26,6 +27,8 @@ high-performance CQRS **command dispatching** library for .NET 10.
      including a logging decorator.
    - `examples/HighPerformance` — the optimized dispatcher with struct commands
      and a rough latency probe.
+   - `examples/CSharp15Features` — union types, closed hierarchies, collection
+     expression arguments, extension indexers and labeled break, in one app.
 3. **Pick a dispatcher** — the [Dispatchers](dispatchers.md) page explains the
    trade-offs in plain language.
 
@@ -47,9 +50,10 @@ high-performance CQRS **command dispatching** library for .NET 10.
 
 ```
 src/SharpDispatch/          The library
-tests/SharpDispatch.Tests/  xUnit test suite (43 tests)
+tests/SharpDispatch.Tests/  xUnit test suite (48 tests)
 examples/ConsoleQuickStart/ Simplest possible usage
 examples/MinimalApi/        ASP.NET Core integration
 examples/HighPerformance/   Optimized dispatcher + struct commands
+examples/CSharp15Features/  C# 15 language features in a dispatch scenario
 docs/                       These documents
 ```

@@ -12,9 +12,10 @@ on:
 
 permissions:
   contents: read
+  id-token: write   # GitHub OIDC token for NuGet Trusted Publishing
 
 env:
-  DOTNET_VERSION: '11.0.100-rc.1.26425.128'
+  DOTNET_VERSION: '11.0.x'
   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
   DOTNET_NOLOGO: true
@@ -28,10 +29,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup .NET 11 (RC)
+      - name: Setup .NET 11
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '11.0.100-rc.1.26425.128'
+          dotnet-version: '11.0.x'
 
       - name: Restore
         run: dotnet restore SharpDispatch.slnx
@@ -45,18 +46,27 @@ jobs:
       - name: Pack
         run: dotnet pack src/SharpDispatch/SharpDispatch.csproj --configuration Release --no-build --output ./artifacts /p:ContinuousIntegrationBuild=true
 
+      # Trusted Publishing: exchange the GitHub OIDC token for a short-lived NuGet
+      # API key. No long-lived NUGET_API_KEY secret is stored in the repository.
+      # The nuget.org policy must reference this workflow file (publish-nuget.yml).
+      - name: NuGet login (OIDC -> temporary API key)
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: MPCoreDeveloper
+
       - name: Publish to NuGet.org
         shell: bash
         env:
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
         run: |
           set -euo pipefail
           if [ -z "${NUGET_API_KEY:-}" ]; then
-            echo "::error::NUGET_API_KEY secret is not configured for this repository."
+            echo "::error::NuGet/login did not return a temporary API key."
             exit 1
           fi
           # Only the .nupkg is pushed. SharpDispatch embeds its PDBs (DebugType=embedded),
-          # so a symbol package (.snupkg) would contain no files and NuGet rejects it with a 400.
+          # so no .snupkg is produced (NuGet rejects empty symbol packages with NU5017).
           for pkg in ./artifacts/*.nupkg; do
             [ -f "$pkg" ] || continue
             echo "  -> Pushing $(basename "$pkg")"

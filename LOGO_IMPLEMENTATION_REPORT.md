@@ -65,7 +65,7 @@ Your SharpDispatch project has been fully branded with professional logo integra
 <RepositoryType>git</RepositoryType>
 
 <!-- Release Information -->
-<PackageReleaseNotes>Initial release of SharpDispatch - high-performance CQRS command dispatching for .NET 10.</PackageReleaseNotes>
+<PackageReleaseNotes>Initial release of SharpDispatch - high-performance CQRS command dispatching for .NET 11.</PackageReleaseNotes>
 
 <!-- ItemGroup -->
 <None Include="..\..\SharpDispatch.jpg" Pack="true" PackagePath="/" />
@@ -134,7 +134,7 @@ Detailed integration summary with:
 <Authors>MPCoreDeveloper</Authors>
 <Company>SharpCoreDB</Company>
 <Product>SharpDispatch</Product>
-<Description>Standalone CQRS command dispatching primitives voor .NET 10.</Description>
+<Description>Standalone CQRS command dispatching primitives voor .NET 11.</Description>
 <PackageLicenseExpression>MIT</PackageLicenseExpression>
 <PackageReadmeFile>NuGet.README.md</PackageReadmeFile>
 ```
@@ -146,12 +146,12 @@ Detailed integration summary with:
 <Authors>MPCoreDeveloper</Authors>
 <Company>SharpCoreDB</Company>
 <Product>SharpDispatch</Product>
-<Description>Standalone CQRS command dispatching primitives voor .NET 10.</Description>
+<Description>Standalone CQRS command dispatching primitives voor .NET 11.</Description>
 <PackageLicenseExpression>MIT</PackageLicenseExpression>
 <PackageReadmeFile>NuGet.README.md</PackageReadmeFile>
 <PackageIcon>SharpDispatch.jpg</PackageIcon>                    ← NEW
 <PackageProjectUrl>https://github.com/MPCoreDeveloper/SharpDispatch</PackageProjectUrl>  ← NEW
-<PackageReleaseNotes>Initial release of SharpDispatch - high-performance CQRS command dispatching for .NET 10.</PackageReleaseNotes>  ← NEW
+<PackageReleaseNotes>Initial release of SharpDispatch - high-performance CQRS command dispatching for .NET 11.</PackageReleaseNotes>  ← NEW
 <RepositoryUrl>https://github.com/MPCoreDeveloper/SharpDispatch</RepositoryUrl>  ← NEW
 <RepositoryType>git</RepositoryType>                           ← NEW
 ```

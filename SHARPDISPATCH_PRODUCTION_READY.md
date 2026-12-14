@@ -10,10 +10,9 @@ Your SharpDispatch package is now fully configured for professional NuGet public
 
 | File | Size | Status | Features |
 |------|------|--------|----------|
-| **SharpDispatch.1.0.0.nupkg** | 100.90 KB | ✅ Ready | Compiled assembly, docs, logo, metadata |
-| **SharpDispatch.1.0.0.snupkg** | 2.09 KB | ✅ Ready | PDB symbols, embedded sources, GitHub links |
+| **SharpDispatch.2.0.0.nupkg** | 105.62 KB | ✅ Ready | `lib/net11.0` assembly + XML docs, README, logo, metadata, embedded PDB |
 
-**Location:** `src/SharpDispatch/bin/Release/`
+**Location:** `artifacts/` (`dotnet pack -c Release -o artifacts`)
 
 ---
 
@@ -22,18 +21,19 @@ Your SharpDispatch package is now fully configured for professional NuGet public
 ### 1️⃣ Package Identity
 ```
 ID: SharpDispatch
-Version: 1.0.0
+Version: 2.0.0
 Author: MPCoreDeveloper
-Company: SharpCoreDB
+Company: Posseth Software
 Product: SharpDispatch
+Target: net11.0 (C# 15, Runtime Async)
 ```
 
 ### 2️⃣ Metadata & Licensing
 ```
 License: MIT (SPDX)
-Copyright: (c) 2025 MPCoreDeveloper. Licensed under the MIT License.
-Description: Standalone CQRS command dispatching primitives for .NET 10.
-Release Notes: Initial release of SharpDispatch - high-performance CQRS command dispatching for .NET 10.
+Copyright: (c) 2026 Posseth Software. Licensed under the MIT License.
+Description: Standalone CQRS command dispatching primitives for .NET 11 (C# 15) with Runtime Async.
+Release Notes: SharpDispatch 2.0.0 - .NET 11 only, C# 15, Runtime Async, zero NuGet package dependencies.
 ```
 
 ### 3️⃣ Searchability (9 Tags)
@@ -43,10 +43,12 @@ command-dispatch
 command-dispatcher
 patterns
 architecture
-net10
+net11
+csharp-15
 high-performance
 native-aot
 dependency-injection
+runtime-async
 ```
 
 ### 4️⃣ Branding
@@ -56,14 +58,17 @@ README: NuGet.README.md (included)
 Project URL: https://github.com/MPCoreDeveloper/SharpDispatch
 ```
 
-### 5️⃣ Symbol Package Support
+### 5️⃣ Symbol Support
 ```
-✅ Include Symbols: true
-✅ Symbol Format: .snupkg (modern format)
-✅ Embed All Sources: true
+✅ Include Symbols: false (PDB is embedded in the assembly)
 ✅ Debug Type: Embedded
-✅ Source Link: Microsoft.SourceLink.GitHub v8.0.0
+✅ Embed All Sources: true
+✅ Source Link: Microsoft.SourceLink.GitHub v11.0.101
 ```
+
+> A `.snupkg` is intentionally not produced: with `DebugType=embedded` it would
+> contain no files, which NuGet 11 rejects with `NU5017`. Debugging and
+> step-into work through the embedded PDB and Source Link.
 
 ### 6️⃣ Git & Source Link (NEW)
 ```
@@ -139,8 +144,8 @@ dotnet pack -c Release
 ```
 
 Generates:
-- ✅ SharpDispatch.1.0.0.nupkg (100.90 KB)
-- ✅ SharpDispatch.1.0.0.snupkg (2.09 KB)
+- ✅ SharpDispatch.2.0.0.nupkg (107.21 KB) with an embedded PDB
+- ℹ️ No .snupkg — symbols live inside the assembly (`DebugType=embedded`)
 
 ### Step 4: Publish to NuGet
 
@@ -157,13 +162,8 @@ Generates:
 ```powershell
 $apiKey = "YOUR_NUGET_API_KEY"
 
-# Push main package
-dotnet nuget push src/SharpDispatch/bin/Release/SharpDispatch.1.0.0.nupkg `
-  --api-key $apiKey `
-  --source https://api.nuget.org/v3/index.json
-
-# Push symbol package
-dotnet nuget push src/SharpDispatch/bin/Release/SharpDispatch.1.0.0.snupkg `
+# Push the package (symbols are embedded, so there is no .snupkg)
+dotnet nuget push src/SharpDispatch/bin/Release/SharpDispatch.2.0.0.nupkg `
   --api-key $apiKey `
   --source https://api.nuget.org/v3/index.json
 ```
@@ -194,13 +194,13 @@ Verify:
 ✅ Logo included and configured
 ✅ README included and configured
 ✅ Repository URL configured
-✅ Symbol package enabled
+✅ Embedded PDB enabled
 ✅ Source Link configured
 ✅ Deterministic builds enabled
 ✅ Embedded sources enabled
 ✅ GitHub repository linked
 ✅ Packages built successfully
-✅ Both .nupkg and .snupkg present
+✅ Package contains lib/net11.0, README, icon and metadata
 ✅ Publishing script ready
 ✅ API key available
 ```
@@ -324,8 +324,8 @@ var result = await dispatcher.DispatchAsync(new CreateOrderCommand());
 - ✅ Deterministic output
 
 ### Package Status
-- ✅ .nupkg created (100.90 KB)
-- ✅ .snupkg created (2.09 KB)
+- ✅ .nupkg created (107.21 KB)
+- ✅ PDB embedded in the assembly (no .snupkg)
 - ✅ All metadata included
 - ✅ All assets included
 - ✅ Symbols embedded
