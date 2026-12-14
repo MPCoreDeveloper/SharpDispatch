@@ -132,6 +132,9 @@ These map to the fields in the official `application.yml` issue form.
 GitHub engagement is still early-stage while NuGet adoption is growing. Per the application
 guidance, the project may be onboarded at **Seed** level and re-evaluated quarterly.
 
+> These metrics are a point-in-time snapshot. Refresh them immediately before submitting the
+> application (stars, forks, contributors, commits, issues/PRs and download counts).
+
 ## 6. Remaining steps (require the owner)
 
 1. **Decide** the transfer model (Contribution or Assignment) and trademark option
