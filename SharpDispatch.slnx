@@ -13,6 +13,7 @@
   <Folder Name="/.github/">
     <File Path=".github/workflows/dotnet-ci.yml" />
     <File Path=".github/workflows/publish-nuget.yml" />
+    <File Path=".github/workflows/codeql.yml" />
     <File Path=".github/CODEOWNERS" />
     <File Path=".github/dependabot.yml" />
     <File Path=".github/PULL_REQUEST_TEMPLATE.md" />
