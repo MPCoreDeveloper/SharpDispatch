@@ -23,17 +23,52 @@
   </Folder>
   <Folder Name="/docs/">
     <File Path="docs/README.md" />
-    <File Path="docs/getting-started.md" />
-    <File Path="docs/dispatchers.md" />
-    <File Path="docs/advanced-patterns.md" />
-    <File Path="docs/native-aot.md" />
-    <File Path="docs/api-reference.md" />
+  </Folder>
+  <Folder Name="/docs/getting-started/">
+    <File Path="docs/getting-started/README.md" />
+  </Folder>
+  <Folder Name="/docs/guides/">
+    <File Path="docs/guides/dispatchers.md" />
+    <File Path="docs/guides/advanced-patterns.md" />
+    <File Path="docs/guides/dependency-injection.md" />
+    <File Path="docs/guides/error-handling.md" />
+    <File Path="docs/guides/testing.md" />
+    <File Path="docs/guides/decorators.md" />
+    <File Path="docs/guides/performance.md" />
+    <File Path="docs/guides/native-aot.md" />
+    <File Path="docs/guides/csharp15.md" />
+  </Folder>
+  <Folder Name="/docs/reference/">
+    <File Path="docs/reference/api-reference.md" />
+    <File Path="docs/reference/troubleshooting.md" />
+    <File Path="docs/reference/migration-1x-to-2x.md" />
+  </Folder>
+  <Folder Name="/docs/manual/">
+    <File Path="docs/manual/README.md" />
+    <File Path="docs/manual/SharpDispatch-Manual.pdf" />
+    <File Path="docs/manual/chapters/00-about.md" />
+    <File Path="docs/manual/chapters/99-appendix.md" />
+  </Folder>
+  <Folder Name="/docs/examples/">
+    <File Path="docs/examples/README.md" />
+  </Folder>
+  <Folder Name="/docs/archive/">
+    <File Path="docs/archive/README.md" />
   </Folder>
   <Folder Name="/examples/">
+    <File Path="examples/README.md" />
     <Project Path="examples/ConsoleQuickStart/ConsoleQuickStart.csproj" />
     <Project Path="examples/MinimalApi/MinimalApi.csproj" />
     <Project Path="examples/HighPerformance/HighPerformance.csproj" />
     <Project Path="examples/CSharp15Features/CSharp15Features.csproj" />
+    <Project Path="examples/ScopedHandlers/ScopedHandlers.csproj" />
+    <Project Path="examples/Decorators/Decorators.csproj" />
+    <Project Path="examples/NativeAot/NativeAot.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <File Path="tools/build_manual.py" />
+    <File Path="tools/build-manual.ps1" />
+    <File Path="tools/requirements-manual.txt" />
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/SharpDispatch/SharpDispatch.csproj" />
@@ -42,4 +77,3 @@
     <Project Path="tests/SharpDispatch.Tests/SharpDispatch.Tests.csproj" />
   </Folder>
 </Solution>
-

@@ -22,6 +22,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   community section. Copyright headers consolidated to a single holder (MIT, no
   "All rights reserved").
 - GitHub Actions pinned to full commit SHAs (Sonar `S7637`) across all workflows.
+- **Documentation reorganized** into logical folders: `docs/getting-started/`, `docs/guides/`,
+  `docs/reference/`, `docs/manual/`, `docs/examples/` and `docs/archive/` (legacy 1.x packaging
+  and branding documents). Links, solution layout and NuGet README updated.
+- **New guides**: dependency injection/lifetimes, error handling, testing, decorators,
+  performance, C# 15, troubleshooting and the 1.x → 2.0 migration guide.
+- **New examples**: `ScopedHandlers`, `Decorators` and `NativeAot`, plus a consolidated
+  [`examples/README.md`](examples/README.md) index (seven runnable projects).
+- **PDF manual**: a 43-page `docs/manual/SharpDispatch-Manual.pdf` with logo cover, clickable
+  table of contents and all chapters, generated from Markdown by
+  [`tools/build_manual.py`](tools/build_manual.py) / [`tools/build-manual.ps1`](tools/build-manual.ps1)
+  using headless Edge/Chrome.
 
 ## [2.0.0] - 2026-12-14
 

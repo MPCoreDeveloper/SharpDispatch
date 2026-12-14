@@ -1,64 +1,80 @@
-# SharpDispatch Documentation
+# SharpDispatch documentation
 
-Welcome to the SharpDispatch documentation. SharpDispatch is a lightweight,
-high-performance CQRS **command dispatching** library for .NET 11, compiled with
-C# 15 and Runtime Async.
+SharpDispatch is a lightweight, high-performance CQRS **command dispatching** library for
+.NET 11, compiled with C# 15 and Runtime Async. Dispatch commands. Nothing else.
 
-> **Dispatch commands. Nothing else.** No event sourcing, no sagas, no message
-> bus — just blazing-fast, type-safe command dispatch with three pluggable
-> dispatchers and full Native AOT support.
+## Start here
 
-## Quick navigation
+| Document | What it covers |
+|---|---|
+| **[Complete manual (PDF)](manual/SharpDispatch-Manual.pdf)** | The full 40+ page guide with cover, table of contents and every chapter |
+| [Getting Started](getting-started/README.md) | Install, define commands/handlers, register and dispatch |
+| [Examples](examples/README.md) | Seven runnable projects, from quick start to Native AOT |
+| [Dispatchers](guides/dispatchers.md) | The three dispatchers — when to use which |
+
+## Guides
 
 | Guide | What it covers |
 |---|---|
-| [Getting Started](getting-started.md) | Install, define commands/handlers, register & dispatch |
-| [Dispatchers](dispatchers.md) | The three dispatchers — when to use which, lifetimes, decorators |
-| [Advanced Patterns](advanced-patterns.md) | Struct commands, scoping, exception handling, testing, performance |
-| [Native AOT](native-aot.md) | Reflection-free registration for trimmed/AOT deployments |
-| [API Reference](api-reference.md) | Every public type and member at a glance |
+| [Dispatchers](guides/dispatchers.md) | `ServiceProvider`, `Optimized` and `InMemory` dispatchers; decorators |
+| [Dependency injection](guides/dependency-injection.md) | Lifetimes, scoped handlers, captive dependencies, scope-aware dispatch |
+| [Error handling](guides/error-handling.md) | `CommandDispatchResult`, exceptions, cancellation, validation |
+| [Testing](guides/testing.md) | In-memory dispatch, fakes, DI lifetime tests, struct commands |
+| [Decorators](guides/decorators.md) | Logging, metrics, exception mapping, ordering, AOT notes |
+| [Performance](guides/performance.md) | Hot-path cost model, struct commands, Runtime Async, benchmarking |
+| [Native AOT](guides/native-aot.md) | Reflection-free registration, trimming, `PublishAot` |
+| [C# 15](guides/csharp15.md) | Unions, closed hierarchies, collection-expression arguments, extension indexers |
+| [Advanced patterns](guides/advanced-patterns.md) | Bulk data, scoping, chaining commands, testing recipes |
+
+## Reference
+
+| Document | What it covers |
+|---|---|
+| [API reference](reference/api-reference.md) | Every public type and member |
+| [Troubleshooting](reference/troubleshooting.md) | Common errors, AOT warnings, packaging, performance |
+| [Migration 1.x → 2.0](reference/migration-1x-to-2x.md) | Platform baseline, behaviour changes, step-by-step upgrade |
+
+## Project
+
+| Document | What it covers |
+|---|---|
 | [Contributing](../CONTRIBUTING.md) | Build/tests, design principles, PR and CLA process |
 | [Governance](../GOVERNANCE.md) | Roles, decision making, releases and maintainers |
+| [Maintainers](../MAINTAINERS.md) | Project lead and committers |
 | [Security](../SECURITY.md) | Supported versions and private vulnerability reporting |
 | [Code of Conduct](../CODE_OF_CONDUCT.md) | .NET Foundation Code of Conduct |
+| [Roadmap](../ROADMAP.md) | Planned work and non-goals |
+| [Trademarks](../TRADEMARKS.md) | Name and logo usage |
+| [Third-party notices](../THIRD-PARTY-NOTICES.md) | Dependency licenses |
 | [Donation readiness](../DONATION.md) | .NET Foundation application dossier |
 
-## Where to look first
+## Manual (PDF)
 
-1. **Install the package** — see [Getting Started](getting-started.md).
-2. **Run the examples** — compile and run them from this repository:
-   - `examples/ConsoleQuickStart` — the minimal end-to-end flow.
-   - `examples/MinimalApi` — SharpDispatch inside an ASP.NET Core minimal API,
-     including a logging decorator.
-   - `examples/HighPerformance` — the optimized dispatcher with struct commands
-     and a rough latency probe.
-   - `examples/CSharp15Features` — union types, closed hierarchies, collection
-     expression arguments, extension indexers and labeled break, in one app.
-3. **Pick a dispatcher** — the [Dispatchers](dispatchers.md) page explains the
-   trade-offs in plain language.
+The PDF is generated from these Markdown sources with
+[`tools/build_manual.py`](../tools/build_manual.py):
 
-## Public surface at a glance
+```bash
+python -m pip install -r tools/requirements-manual.txt
+./tools/build-manual.ps1
+```
 
-| Type | Purpose |
-|---|---|
-| `ICommand` | Marker interface for commands |
-| `ICommandHandler<TCommand>` | Handler contract |
-| `ICommandDispatcher` | Dispatcher abstraction |
-| `CommandDispatchResult` | Value-type result (`Success`, `Message`, `IsSuccess`, `IsFailure`) |
-| `ServiceProviderCommandDispatcher` | DI-based dispatcher (default) |
-| `InMemoryCommandDispatcher` | Handler registry without DI — great for tests |
-| `OptimizedCommandDispatcher` | FrozenDictionary + pre-built typed delegates |
-| `CommandDispatcherBuilder` | Reflection-free, AOT-safe fluent registration |
-| `DispatchServiceCollectionExtensions` | `AddCommandHandler`, `AddCommandDispatcher`, `AddOptimizedCommandDispatcher`, `TryDecorate` |
+Output: [`manual/SharpDispatch-Manual.pdf`](manual/SharpDispatch-Manual.pdf). See the
+[manual README](manual/README.md) for the chapter list and editing instructions.
 
 ## Repository layout
 
+```text
+src/SharpDispatch/              The library
+tests/SharpDispatch.Tests/      xUnit test suite (48 tests)
+examples/                       Seven runnable projects
+docs/getting-started/           First steps
+docs/guides/                    Task-oriented guides
+docs/reference/                 API reference, troubleshooting, migration
+docs/manual/                    Manual sources and generated PDF
+docs/examples/                  Examples index
+docs/archive/                   Historical 1.x packaging and branding docs
+tools/                          Manual/PDF build tooling
 ```
-src/SharpDispatch/          The library
-tests/SharpDispatch.Tests/  xUnit test suite (48 tests)
-examples/ConsoleQuickStart/ Simplest possible usage
-examples/MinimalApi/        ASP.NET Core integration
-examples/HighPerformance/   Optimized dispatcher + struct commands
-examples/CSharp15Features/  C# 15 language features in a dispatch scenario
-docs/                       These documents
-```
+
+Historical documents are kept in [`archive/`](archive/README.md); they may describe the 1.x
+repository layout and are not maintained.

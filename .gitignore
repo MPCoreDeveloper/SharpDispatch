@@ -7,4 +7,5 @@ obj/
 *.log
 TestResults/
 artifacts/
+docs/manual/_build/
 coverage.cobertura.xml

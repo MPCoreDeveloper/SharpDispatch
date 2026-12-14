@@ -55,7 +55,7 @@ public sealed class CreateOrderCommandHandler(IOrderRepository repository)
 Notes:
 
 - Commands can be **classes** or **structs**. Structs avoid boxing on the
-  optimized dispatch path (see [Advanced Patterns](advanced-patterns.md)).
+  optimized dispatch path (see [Advanced Patterns](../guides/advanced-patterns.md)).
 - Handlers are **async-first**: `HandleAsync` returns
   `Task<CommandDispatchResult>` and receives a `CancellationToken`.
 - Return `CommandDispatchResult.Ok(...)` on success and
@@ -121,5 +121,5 @@ A complete, runnable version lives in [`examples/MinimalApi`](../../examples/Min
   - [`examples/MinimalApi`](../../examples/MinimalApi)
   - [`examples/HighPerformance`](../../examples/HighPerformance)
   - [`examples/CSharp15Features`](../../examples/CSharp15Features)
-- Choose the right dispatcher: [Dispatchers](dispatchers.md).
-- Learn lifetime and scoping rules: [Advanced Patterns](advanced-patterns.md).
+- Choose the right dispatcher: [Dispatchers](../guides/dispatchers.md).
+- Learn lifetime and scoping rules: [Advanced Patterns](../guides/advanced-patterns.md).

@@ -17,6 +17,8 @@
 
 > **Project status:** 2.0.0 on .NET 11. The project is preparing an application to join the
 > [.NET Foundation](https://dotnetfoundation.org); it is **not yet** a member project.
+>
+> **📘 Complete manual:** [SharpDispatch-Manual.pdf](docs/manual/SharpDispatch-Manual.pdf)
 
 ## ⚡ Why SharpDispatch?
 
@@ -289,7 +291,7 @@ services.AddOptimizedCommandDispatcher(cfg =>
 > container the handler behaves like a root-scope singleton. For true
 > per-request scoping, dispatch from within a DI scope or inject
 > `IServiceScopeFactory` into the handler — see
-> [Handler lifetimes & scoping](docs/advanced-patterns.md#handler-lifetimes--scoping).
+> [Handler lifetimes & scoping](docs/guides/advanced-patterns.md#handler-lifetimes--scoping).
 
 ### Custom Handler Factories
 
@@ -369,20 +371,31 @@ services.TryDecorate<ICommandDispatcher, LoggingDispatcher>();
 
 ## 📚 Documentation & Examples
 
-Deep-dive guides live in [`docs/`](docs/README.md):
+Deep-dive guides live in [`docs/`](docs/README.md); the complete guide is also available as a
+**[PDF manual](docs/manual/SharpDispatch-Manual.pdf)** (43 pages, cover + table of contents).
 
-- **[Getting Started](docs/getting-started.md)** — install, define, register, dispatch
-- **[Dispatchers](docs/dispatchers.md)** — when to use which dispatcher, lifetimes, decorators
-- **[Advanced Patterns](docs/advanced-patterns.md)** — struct commands, scoping, failures, testing
-- **[Native AOT](docs/native-aot.md)** — reflection-free registration for trimmed builds
-- **[API Reference](docs/api-reference.md)** — every public type and member
+- **[Getting Started](docs/getting-started/README.md)** — install, define, register, dispatch
+- **[Dispatchers](docs/guides/dispatchers.md)** — when to use which dispatcher, lifetimes, decorators
+- **[Dependency injection](docs/guides/dependency-injection.md)** — scoped handlers without captive dependencies
+- **[Error handling](docs/guides/error-handling.md)** — results, exceptions, cancellation, validation
+- **[Testing](docs/guides/testing.md)** — in-memory dispatch, fakes, lifetime tests
+- **[Decorators](docs/guides/decorators.md)** — logging, metrics and exception mapping
+- **[Performance](docs/guides/performance.md)** — hot-path cost model and benchmarking
+- **[Native AOT](docs/guides/native-aot.md)** — reflection-free registration for trimmed builds
+- **[C# 15](docs/guides/csharp15.md)** — unions, closed hierarchies, extension indexers
+- **[Advanced Patterns](docs/guides/advanced-patterns.md)** — struct commands, scoping, chaining
+- **[API Reference](docs/reference/api-reference.md)** — every public type and member
+- **[Troubleshooting](docs/reference/troubleshooting.md)** and **[migration 1.x → 2.0](docs/reference/migration-1x-to-2x.md)**
 
-Runnable examples:
+Runnable examples (see [`examples/README.md`](examples/README.md)):
 
 - `examples/ConsoleQuickStart` — `dotnet run --project examples/ConsoleQuickStart`
 - `examples/MinimalApi` — `dotnet run --project examples/MinimalApi`
 - `examples/HighPerformance` — `dotnet run --project examples/HighPerformance -c Release`
 - `examples/CSharp15Features` — `dotnet run --project examples/CSharp15Features -c Release`
+- `examples/ScopedHandlers` — `dotnet run --project examples/ScopedHandlers -c Release`
+- `examples/Decorators` — `dotnet run --project examples/Decorators -c Release`
+- `examples/NativeAot` — `dotnet run --project examples/NativeAot -c Release`
 
 Release history: [CHANGELOG.md](CHANGELOG.md)
 
