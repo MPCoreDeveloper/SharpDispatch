@@ -22,6 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Test/example packages updated: `Microsoft.Extensions.DependencyInjection`
   **11.0.1**, `Microsoft.NET.Test.Sdk` **18.13.0**.
 - CI and NuGet publishing workflows now use the .NET 11 SDK (`11.0.x`).
+- NuGet publishing uses **Trusted Publishing (OIDC)**: the workflow requests a
+  short-lived API key through `NuGet/login@v1` (`id-token: write`) instead of a
+  long-lived `NUGET_API_KEY` secret.
 - Documentation (README, NuGet README, docs, branding) rewritten for .NET 11 /
   C# 15 and the new example.
 
