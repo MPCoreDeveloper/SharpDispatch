@@ -29,7 +29,9 @@ internal abstract class CommandInvoker
         IServiceProvider rootProvider)
     {
         var invokerType = typeof(TypedCommandInvoker<>).MakeGenericType(commandType);
-        return (CommandInvoker)Activator.CreateInstance(invokerType, lifetime, rootProvider)!;
+        return Activator.CreateInstance(invokerType, lifetime, rootProvider) as CommandInvoker
+            ?? throw new InvalidOperationException(
+                $"Could not create a command invoker for '{commandType}'.");
     }
 
     /// <summary>
