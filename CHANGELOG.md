@@ -5,6 +5,24 @@ All notable changes to **SharpDispatch** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **.NET Foundation donation-readiness package**: `CODE_OF_CONDUCT.md` (adopts the .NET
+  Foundation CoC), `CONTRIBUTING.md`, `GOVERNANCE.md`, `MAINTAINERS.md`, `SECURITY.md`,
+  `ROADMAP.md`, `TRADEMARKS.md`, `THIRD-PARTY-NOTICES.md` and a filled `DONATION.md`
+  application dossier with eligibility evidence.
+- GitHub community and security files: bug/feature issue forms, PR template, `CODEOWNERS`,
+  Dependabot (NuGet + Actions), CodeQL default setup, Discussions and private vulnerability
+  reporting.
+- `global.json` pins the .NET 11 SDK (`11.0.100`, `rollForward: latestFeature`); all projects
+  now treat warnings as errors.
+- README badges for CI, SonarCloud quality gate and NuGet downloads, plus a governance and
+  community section. Copyright headers consolidated to a single holder (MIT, no
+  "All rights reserved").
+- GitHub Actions pinned to full commit SHAs (Sonar `S7637`) across all workflows.
+
 ## [2.0.0] - 2026-12-14
 
 ### Changed

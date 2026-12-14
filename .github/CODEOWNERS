@@ -1,0 +1,8 @@
+# Default owner for everything in the repository.
+* @MPCoreDeveloper
+
+/.github/ @MPCoreDeveloper
+/src/ @MPCoreDeveloper
+/tests/ @MPCoreDeveloper
+/docs/ @MPCoreDeveloper
+/examples/ @MPCoreDeveloper

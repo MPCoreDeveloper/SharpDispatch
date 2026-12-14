@@ -1,5 +1,5 @@
 // <copyright file="CommandDispatchResult.cs" company="MPCoreDeveloper">
-// Copyright (c) 2026 MPCoreDeveloper and GitHub Copilot. All rights reserved.
+// Copyright (c) 2026 MPCoreDeveloper. Licensed under the MIT License.
 // Licensed under the MIT License.
 // </copyright>
 

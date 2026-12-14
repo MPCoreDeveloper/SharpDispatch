@@ -1,0 +1,46 @@
+name: Feature request
+description: Suggest an improvement or new capability for SharpDispatch
+title: "[Feature]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        SharpDispatch stays intentionally small: command dispatch only, no runtime dependencies,
+        Native AOT safe. Please explain how the proposal fits those principles.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What problem are you trying to solve? Who benefits?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: API sketch, alternatives considered, and trade-offs.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Workarounds or other approaches you have considered.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: Design principles
+      options:
+        - label: This can be implemented without new runtime dependencies.
+          required: true
+        - label: This remains Native AOT/trimming safe (no required runtime reflection).
+          required: true
+        - label: I am willing to help with tests or documentation.
+          required: false

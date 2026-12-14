@@ -17,6 +17,11 @@ C# 15 and Runtime Async.
 | [Advanced Patterns](advanced-patterns.md) | Struct commands, scoping, exception handling, testing, performance |
 | [Native AOT](native-aot.md) | Reflection-free registration for trimmed/AOT deployments |
 | [API Reference](api-reference.md) | Every public type and member at a glance |
+| [Contributing](../CONTRIBUTING.md) | Build/tests, design principles, PR and CLA process |
+| [Governance](../GOVERNANCE.md) | Roles, decision making, releases and maintainers |
+| [Security](../SECURITY.md) | Supported versions and private vulnerability reporting |
+| [Code of Conduct](../CODE_OF_CONDUCT.md) | .NET Foundation Code of Conduct |
+| [Donation readiness](../DONATION.md) | .NET Foundation application dossier |
 
 ## Where to look first
 

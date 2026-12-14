@@ -145,7 +145,11 @@ public async Task ShouldCreateOrder()
 - **Examples** — runnable projects in the repository:
   `examples/ConsoleQuickStart`, `examples/MinimalApi`, `examples/HighPerformance`,
   `examples/CSharp15Features`.
-- **Release notes** — [CHANGELOG.md](https://github.com/MPCoreDeveloper/SharpDispatch/blob/main/CHANGELOG.md).
+- **Community** — [Contributing](https://github.com/MPCoreDeveloper/SharpDispatch/blob/master/CONTRIBUTING.md),
+  [Code of Conduct](https://github.com/MPCoreDeveloper/SharpDispatch/blob/master/CODE_OF_CONDUCT.md),
+  [Security](https://github.com/MPCoreDeveloper/SharpDispatch/blob/master/SECURITY.md),
+  [Governance](https://github.com/MPCoreDeveloper/SharpDispatch/blob/master/GOVERNANCE.md).
+- **Release notes** — [CHANGELOG.md](https://github.com/MPCoreDeveloper/SharpDispatch/blob/master/CHANGELOG.md).
 - Visit the [GitHub repository](https://github.com/MPCoreDeveloper/SharpDispatch).
 
 ---

@@ -1,6 +1,24 @@
 <Solution>
+  <Folder Name="/governance/">
+    <File Path="CODE_OF_CONDUCT.md" />
+    <File Path="CONTRIBUTING.md" />
+    <File Path="GOVERNANCE.md" />
+    <File Path="MAINTAINERS.md" />
+    <File Path="SECURITY.md" />
+    <File Path="ROADMAP.md" />
+    <File Path="TRADEMARKS.md" />
+    <File Path="THIRD-PARTY-NOTICES.md" />
+    <File Path="DONATION.md" />
+  </Folder>
   <Folder Name="/.github/">
     <File Path=".github/workflows/dotnet-ci.yml" />
+    <File Path=".github/workflows/publish-nuget.yml" />
+    <File Path=".github/CODEOWNERS" />
+    <File Path=".github/dependabot.yml" />
+    <File Path=".github/PULL_REQUEST_TEMPLATE.md" />
+    <File Path=".github/ISSUE_TEMPLATE/bug_report.yml" />
+    <File Path=".github/ISSUE_TEMPLATE/feature_request.yml" />
+    <File Path=".github/ISSUE_TEMPLATE/config.yml" />
   </Folder>
   <Folder Name="/docs/">
     <File Path="docs/README.md" />

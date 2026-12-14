@@ -8,9 +8,15 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![.NET 11](https://img.shields.io/badge/.NET-11-512BD4.svg?logo=.net)](https://dotnet.microsoft.com/en-us/download/dotnet/11.0)
 [![Native AOT](https://img.shields.io/badge/Native%20AOT-Ready-green.svg)](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot)
+[![.NET CI](https://github.com/MPCoreDeveloper/SharpDispatch/actions/workflows/dotnet-ci.yml/badge.svg?branch=master)](https://github.com/MPCoreDeveloper/SharpDispatch/actions/workflows/dotnet-ci.yml)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=MPCoreDeveloper_SharpDispatch&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=MPCoreDeveloper_SharpDispatch)
+[![NuGet Downloads](https://img.shields.io/nuget/dt/SharpDispatch.svg?logo=nuget)](https://www.nuget.org/packages/SharpDispatch/)
 
 > **Blazingly fast CQRS command dispatching for .NET 11**  
 > Zero allocations in hot paths • Native AOT ready • Zero package dependencies • C# 15
+
+> **Project status:** 2.0.0 on .NET 11. The project is preparing an application to join the
+> [.NET Foundation](https://dotnetfoundation.org); it is **not yet** a member project.
 
 ## ⚡ Why SharpDispatch?
 
@@ -464,15 +470,17 @@ Licensed under the MIT License. See [LICENSE](LICENSE) for details.
 
 ## 🙌 Contributing
 
-Contributions are welcome! Please:
+Contributions are welcome! Read [CONTRIBUTING.md](CONTRIBUTING.md) for prerequisites, build/test
+commands, design principles and the CLA process. In short:
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -am 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+1. Fork the repository and branch from `master`
+2. Add tests and update documentation/`CHANGELOG.md`
+3. Run `dotnet build` and `dotnet test` locally
+4. Open a Pull Request — CI, CodeQL and the SonarCloud quality gate must pass
+5. A maintainer review and approval are required
 
-All code must follow the project's C# 15 standards and performance guidelines.
+All code follows the project's C# 15 standards and performance guidelines. Contributions are
+licensed under MIT; the .NET Foundation CLA applies after onboarding.
 
 ---
 
@@ -481,6 +489,22 @@ All code must follow the project's C# 15 standards and performance guidelines.
 - Open an issue for bug reports or feature requests
 - Discussions are welcome for design questions
 - Check existing documentation in the repository
+- Join the conversation in [GitHub Discussions](https://github.com/MPCoreDeveloper/SharpDispatch/discussions)
+
+---
+
+## 🏛️ Governance & community
+
+| Topic | Document |
+|---|---|
+| Code of Conduct | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — adopts the .NET Foundation CoC |
+| Contributing | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| Governance | [GOVERNANCE.md](GOVERNANCE.md) · [MAINTAINERS.md](MAINTAINERS.md) |
+| Security | [SECURITY.md](SECURITY.md) — private vulnerability reporting |
+| Roadmap | [ROADMAP.md](ROADMAP.md) |
+| Trademarks | [TRADEMARKS.md](TRADEMARKS.md) |
+| Third-party notices | [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) |
+| .NET Foundation donation | [DONATION.md](DONATION.md) — application in preparation, not yet a member |
 
 ---
 
