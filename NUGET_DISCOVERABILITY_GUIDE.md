@@ -15,7 +15,7 @@ command-dispatch
 command-dispatcher
 patterns
 architecture
-net10
+net11
 high-performance
 native-aot
 dependency-injection
@@ -24,7 +24,7 @@ dependency-injection
 These tags help developers find your package when searching for:
 - **CQRS patterns** → `cqrs`, `command-dispatch`, `patterns`
 - **Architecture** → `architecture`, `command-dispatcher`
-- **.NET 10 specific** → `net10`
+- **.NET 11 specific** → `net11`
 - **Performance** → `high-performance`, `native-aot`
 - **Dependency Injection** → `dependency-injection`
 
@@ -44,7 +44,7 @@ Copyright (c) 2025 MPCoreDeveloper. Licensed under the MIT License.
 |--------|-----------|--------|
 | `cqrs` | ✓ SharpDispatch | Direct tag match |
 | `command dispatch` | ✓ SharpDispatch | Multiple tag matches |
-| `net10 performance` | ✓ SharpDispatch | Tag + description match |
+| `net11 performance` | ✓ SharpDispatch | Tag + description match |
 | `high-performance cqrs` | ✓ SharpDispatch | Multiple tag matches |
 | `dependency injection dispatch` | ✓ SharpDispatch | Multiple tag matches |
 | `native aot cqrs` | ✓ SharpDispatch | Tag match + feature |
@@ -86,9 +86,9 @@ NuGet uses these factors (in order of importance):
    └─ Architectural concern
    └─ Helps architects finding solutions
 
-6. net10
+6. net11
    └─ Target framework specific
-   └─ Helps .NET 10 developers
+   └─ Helps .NET 11 developers
 
 7. high-performance
    └─ Key differentiator
@@ -108,7 +108,7 @@ NuGet uses these factors (in order of importance):
 ✅ **Broad Discovery** - Multiple entry points  
 ✅ **Specific to Niche** - CQRS enthusiasts will find you  
 ✅ **Feature-Focused** - Highlights unique capabilities  
-✅ **Framework-Relevant** - .NET 10 specific  
+✅ **Framework-Relevant** - .NET 11 specific  
 ✅ **Enterprise-Ready** - Architectural terms appeal to teams  
 
 ---
@@ -126,11 +126,11 @@ NuGet uses these factors (in order of importance):
 <Product>SharpDispatch</Product>
 
 <!-- Description & Content -->
-<Description>Standalone CQRS command dispatching primitives for .NET 10.</Description>
-<PackageReleaseNotes>Initial release of SharpDispatch - high-performance CQRS command dispatching for .NET 10.</PackageReleaseNotes>
+<Description>Standalone CQRS command dispatching primitives for .NET 11.</Description>
+<PackageReleaseNotes>Initial release of SharpDispatch - high-performance CQRS command dispatching for .NET 11.</PackageReleaseNotes>
 
 <!-- Searchability (NEW) -->
-<PackageTags>cqrs;command-dispatch;command-dispatcher;patterns;architecture;net10;high-performance;native-aot;dependency-injection</PackageTags>
+<PackageTags>cqrs;command-dispatch;command-dispatcher;patterns;architecture;net11;high-performance;native-aot;dependency-injection</PackageTags>
 
 <!-- Legal (NEW) -->
 <Copyright>Copyright (c) 2025 MPCoreDeveloper. Licensed under the MIT License.</Copyright>
@@ -234,15 +234,15 @@ SharpDispatch 1.0.0
 MIT License
 
 Tags: cqrs, command-dispatch, command-dispatcher, patterns, 
-      architecture, net10, high-performance, native-aot, 
+      architecture, net11, high-performance, native-aot, 
       dependency-injection
 
 Copyright (c) 2025 MPCoreDeveloper. Licensed under the MIT License.
 
-Description: Standalone CQRS command dispatching primitives for .NET 10.
+Description: Standalone CQRS command dispatching primitives for .NET 11.
 
 Release Notes: Initial release of SharpDispatch - high-performance 
-              CQRS command dispatching for .NET 10.
+              CQRS command dispatching for .NET 11.
 
 Logo: [SharpDispatch.jpg displayed]
 README: [NuGet.README.md displayed]
@@ -295,7 +295,7 @@ Your package now has:
 ✅ **Better Discoverability**
 - Multiple search entry points
 - CQRS pattern focused
-- .NET 10 specific
+- .NET 11 specific
 - Performance highlighted
 
 ✅ **Enterprise Appeal**

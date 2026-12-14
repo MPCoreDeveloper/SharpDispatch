@@ -142,7 +142,7 @@ mkdir test-sharpdispatch
 cd test-sharpdispatch
 
 # Create new console app
-dotnet new console -f net10.0
+dotnet new console -f net11.0
 
 # Install your package
 dotnet add package SharpDispatch
@@ -170,7 +170,7 @@ Release notes template:
 ```
 # SharpDispatch v1.0.0
 
-🎉 Initial release of SharpDispatch - High-performance CQRS command dispatching for .NET 10
+🎉 Initial release of SharpDispatch - High-performance CQRS command dispatching for .NET 11
 
 ## Features
 - ⚡ Sub-microsecond dispatch latency (~10-15ns)
@@ -204,7 +204,7 @@ Example announcement:
 ```
 Just published SharpDispatch v1.0.0 to NuGet.org! 🚀
 
-A lightweight, high-performance CQRS command dispatching library for .NET 10 with:
+A lightweight, high-performance CQRS command dispatching library for .NET 11 with:
 ✅ Sub-microsecond dispatch latency
 ✅ Native AOT ready
 ✅ Zero external dependencies

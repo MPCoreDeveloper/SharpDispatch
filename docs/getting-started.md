@@ -1,7 +1,7 @@
 # Getting Started
 
 This guide walks through the shortest path from *nothing* to *dispatching your
-first command*. It assumes you have the **.NET 10 SDK** installed.
+first command*. It assumes you have the **.NET 11 SDK** installed (C# 15).
 
 ## 1. Install the package
 
@@ -9,9 +9,10 @@ first command*. It assumes you have the **.NET 10 SDK** installed.
 dotnet add package SharpDispatch
 ```
 
-SharpDispatch depends only on `Microsoft.Extensions.DependencyInjection.Abstractions`,
-so it stays lightweight. If you want to build a container manually (as shown in
-this guide) also reference the full DI package:
+SharpDispatch has **no NuGet package dependencies** on .NET 11:
+`Microsoft.Extensions.DependencyInjection.Abstractions` is part of the shared
+framework. If you want to build a container manually (as shown in this guide) also
+reference the full DI package:
 
 ```bash
 dotnet add package Microsoft.Extensions.DependencyInjection
@@ -119,5 +120,6 @@ A complete, runnable version lives in [`examples/MinimalApi`](../../examples/Min
   - [`examples/ConsoleQuickStart`](../../examples/ConsoleQuickStart)
   - [`examples/MinimalApi`](../../examples/MinimalApi)
   - [`examples/HighPerformance`](../../examples/HighPerformance)
+  - [`examples/CSharp15Features`](../../examples/CSharp15Features)
 - Choose the right dispatcher: [Dispatchers](dispatchers.md).
 - Learn lifetime and scoping rules: [Advanced Patterns](advanced-patterns.md).

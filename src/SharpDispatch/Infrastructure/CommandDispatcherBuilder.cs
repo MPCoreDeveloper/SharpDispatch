@@ -50,7 +50,9 @@ public sealed class CommandDispatcherBuilder
         ServiceDescriptor HandlerDescriptor,
         Func<IServiceProvider, CommandInvoker> InvokerFactory);
 
-    private readonly List<Entry> _entries = [];
+    // C# 15 collection-expression argument: pre-size the entry list so a typical
+    // registration block does not pay for the first two List<T> grow reallocations.
+    private readonly List<Entry> _entries = [with(capacity: 4)];
 
     /// <summary>
     /// Registers a command handler.

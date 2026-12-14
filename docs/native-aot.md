@@ -1,8 +1,10 @@
 # Native AOT
 
 SharpDispatch is designed to be **Native AOT-ready**: the library itself uses no
-reflection in the code paths you ship, and its single NuGet dependency is
-`Microsoft.Extensions.DependencyInjection.Abstractions`.
+reflection in the code paths you ship, and it has **no NuGet package dependencies**:
+`Microsoft.Extensions.DependencyInjection.Abstractions` ships in the .NET 11 shared
+framework. Runtime Async is enabled (`runtime-async=on`), which reduces async state
+machine overhead and binary size for AOT/ReadyToRun deployments.
 
 ## What "AOT-safe" means here
 

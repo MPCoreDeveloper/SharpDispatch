@@ -5,6 +5,50 @@ All notable changes to **SharpDispatch** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-12-14
+
+### Changed
+
+- **Target framework is now `net11.0` only** (was `net10.0;net11.0`). The library
+  is compiled with **C# 15** (`LangVersion` 15.0) and **Runtime Async**
+  (`Features=runtime-async=on`). Consumers need the .NET 11 SDK/runtime; use
+  SharpDispatch 1.x when you still target .NET 10.
+- **Zero NuGet package dependencies.** On .NET 11,
+  `Microsoft.Extensions.DependencyInjection.Abstractions` ships in the
+  `Microsoft.NETCore.App` shared framework, so the explicit `PackageReference`
+  was removed (NU1510). `Microsoft.SourceLink.GitHub` was updated to **11.0.101**.
+- Shared build settings (TFM, `LangVersion`, Runtime Async, nullable) moved to
+  `Directory.Build.props`; every library, test and example project inherits them.
+- Test/example packages updated: `Microsoft.Extensions.DependencyInjection`
+  **11.0.1**, `Microsoft.NET.Test.Sdk` **18.13.0**.
+- CI and NuGet publishing workflows now use the .NET 11 SDK (`11.0.x`).
+- Documentation (README, NuGet README, docs, branding) rewritten for .NET 11 /
+  C# 15 and the new example.
+
+### Added
+
+- **C# 15 in the library**: `CommandDispatcherBuilder` pre-sizes its internal
+  entry list with a collection-expression argument (`[with(capacity: 4)]`).
+- **`examples/CSharp15Features`** — a runnable console app that combines:
+  - `union` types for a closed command set with an exhaustive `switch`,
+  - `closed` hierarchies for exhaustive order states,
+  - collection-expression arguments for pre-sized buffers,
+  - extension indexers (`Count`, `this[int]`, `Slice`) enabling `^1`, ranges and
+    list patterns on a type that has no indexer,
+  - labeled `break` to abort nested batch loops.
+- **`CSharp15LanguageFeatureTests`** — five new tests (48 total) that compile and
+  verify those language features in a SharpDispatch scenario.
+
+### Fixed
+
+- Generated assembly info is enabled again: `AssemblyVersion` / `FileVersion`
+  are now stamped as **2.0.0.0**. Previously the DLL reported `0.0.0.0` because
+  generated assembly info was disabled without a manual `AssemblyInfo` file.
+
+### Removed
+
+- `net10.0` target. Use SharpDispatch 1.x for .NET 10.
+
 ## [1.0.2] - 2026-09-08
 
 ### Added

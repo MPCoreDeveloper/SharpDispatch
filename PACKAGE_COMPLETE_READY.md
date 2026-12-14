@@ -27,7 +27,7 @@ command-dispatch
 command-dispatcher
 patterns
 architecture
-net10
+net11
 high-performance
 native-aot
 dependency-injection
@@ -36,7 +36,7 @@ dependency-injection
 These tags enable discovery for:
 - ✓ CQRS pattern enthusiasts
 - ✓ Command dispatching solutions
-- ✓ .NET 10 specific searches
+- ✓ .NET 11 specific searches
 - ✓ High-performance library needs
 - ✓ Native AOT scenarios
 - ✓ Dependency injection patterns
@@ -62,8 +62,8 @@ Your package now includes:
 - **Company**: SharpCoreDB
 
 ### Description
-- **Description**: Standalone CQRS command dispatching primitives for .NET 10.
-- **Release Notes**: Initial release of SharpDispatch - high-performance CQRS command dispatching for .NET 10.
+- **Description**: Standalone CQRS command dispatching primitives for .NET 11.
+- **Release Notes**: Initial release of SharpDispatch - high-performance CQRS command dispatching for .NET 11.
 
 ### Discoverability
 - **Tags**: 9 strategic tags (see above)
@@ -217,11 +217,11 @@ Your package will appear when developers search for:
 | `cqrs` | ⭐⭐⭐⭐ Tag match |
 | `command dispatch` | ⭐⭐⭐⭐ Tag match |
 | `high performance` | ⭐⭐⭐⭐ Tag + description |
-| `net10` | ⭐⭐⭐⭐ Tag match |
+| `net11` | ⭐⭐⭐⭐ Tag match |
 | `native aot` | ⭐⭐⭐⭐ Tag match |
 | `dependency injection` | ⭐⭐⭐ Tag match |
 | `cqrs patterns` | ⭐⭐⭐⭐ Multiple matches |
-| `command dispatcher net10` | ⭐⭐⭐⭐ Multiple matches |
+| `command dispatcher net11` | ⭐⭐⭐⭐ Multiple matches |
 
 ---
 
@@ -237,11 +237,11 @@ Your package will appear when developers search for:
   <Product>SharpDispatch</Product>
 
   <!-- Content Description -->
-  <Description>Standalone CQRS command dispatching primitives for .NET 10.</Description>
-  <PackageReleaseNotes>Initial release of SharpDispatch - high-performance CQRS command dispatching for .NET 10.</PackageReleaseNotes>
+  <Description>Standalone CQRS command dispatching primitives for .NET 11.</Description>
+  <PackageReleaseNotes>Initial release of SharpDispatch - high-performance CQRS command dispatching for .NET 11.</PackageReleaseNotes>
 
   <!-- SEARCH OPTIMIZATION (NEW) -->
-  <PackageTags>cqrs;command-dispatch;command-dispatcher;patterns;architecture;net10;high-performance;native-aot;dependency-injection</PackageTags>
+  <PackageTags>cqrs;command-dispatch;command-dispatcher;patterns;architecture;net11;high-performance;native-aot;dependency-injection</PackageTags>
 
   <!-- LEGAL (NEW) -->
   <Copyright>Copyright (c) 2025 MPCoreDeveloper. Licensed under the MIT License.</Copyright>

@@ -25,8 +25,8 @@ The logo is designed to be visible on both light and dark backgrounds. Ensure ad
 ## Repository Branding
 
 - **Repository Name**: SharpDispatch
-- **Tagline**: "Blazingly fast CQRS command dispatching for .NET 10"
-- **Topics**: cqrs, command-dispatch, .net10, performance, native-aot
+- **Tagline**: "Blazingly fast CQRS command dispatching for .NET 11"
+- **Topics**: cqrs, command-dispatch, .net11, csharp-15, performance, native-aot
 
 ## Package Branding
 

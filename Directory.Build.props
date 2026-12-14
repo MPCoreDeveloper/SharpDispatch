@@ -1,0 +1,27 @@
+<Project>
+
+  <!--
+    Repository-wide build settings for SharpDispatch.
+
+    SharpDispatch 2.x targets .NET 11 only and is written in C# 15. Keeping the
+    target framework, language version and Runtime Async switch here means every
+    library, test and example project stays in sync automatically.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>15.0</LangVersion>
+
+    <!--
+      Runtime Async (Runtime Async V2) ships in the .NET 11 runtime and BCL and
+      is opt-in per assembly. Projects targeting net11.0 no longer require
+      <EnablePreviewFeatures>true</EnablePreviewFeatures>; the documented switch
+      is runtime-async=on. Set <UseRuntimeAsync>false</UseRuntimeAsync> in a
+      project to opt out.
+    -->
+    <Features>$(Features);runtime-async=on</Features>
+
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>
